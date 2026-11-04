@@ -10,7 +10,7 @@ flowchart LR
         A["Administração / Swing"] --> |SOAP/XML| S["Serviços SOAP / Tomcat + Metro"]
         G["Garçom / Swing: registra pedidos"] --> |SOAP/XML| S
 
-        WS ["Celular: cardápio SOAP"] --> |HTTP/JSON público| B["BFF Servlet no Tomcat"]
+        WS["Celular: cardápio SOAP"] --> |HTTP/JSON público| B["BFF Servlet no Tomcat"]
 
         S --> US["Casos de uso / aplicação SOAP"]
         B --> US
@@ -18,7 +18,7 @@ flowchart LR
         US --> DS["Domínio puro Java 17"]
         US --> PS["Porta Repositorio / Sessao"]
 
-        JS["JDBC + Flyway da versão SOAP"] =. implementa .-> PS
+        JS["JDBC + Flyway da versão SOAP"] -. implementa .-> PS
         JS --> DBS[("MySQL: restaurante_soap")]
     end
 
