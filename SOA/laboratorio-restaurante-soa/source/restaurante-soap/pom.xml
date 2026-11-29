@@ -10,6 +10,7 @@
     <modules>
 
     <module>dominio</module>
+    <module>aplicacao</module>
     </modules>
 
     <build>
