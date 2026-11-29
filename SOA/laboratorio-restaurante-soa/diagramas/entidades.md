@@ -9,9 +9,10 @@ do sistema de restaurante SOAP e REST
 
 ```mermaid
 erDiagram
-	MESA || --O { PEDIDO : recebe
-	CATEGORIA ||--O { PRODUTO : classifica
-	PEDIDO ||--O {ITEM_PEDIDO: referencia
+	MESA ||--o{ PEDIDO : recebe
+	CATEGORIA ||--o{ PRODUTO : classifica
+	PEDIDO ||--o{ ITEM_PEDIDO : contem
+	PRODUTO ||--o{ ITEM_PEDIDO : referencia
 	
 	MESA {
 		bigint id PK
