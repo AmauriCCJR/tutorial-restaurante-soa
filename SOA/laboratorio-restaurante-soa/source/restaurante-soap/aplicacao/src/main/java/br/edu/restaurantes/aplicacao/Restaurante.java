@@ -74,6 +74,51 @@ public final class Restaurante {
         
     }
     
+    
+    public Produto salvarProduto(long id, long categoriaId, String nome, String descricao, String imagem,
+			BigDecimal preco, String porcao, boolean disponivel) {
+		if (id < 0)
+			throw Falha.invalido("ID não negativo.");
+		if (preco == null || preco.signum() < 0 || preco.compareTo(new BigDecimal("9999999.99")) > 0)
+			throw Falha.invalido("Preço entre 0 e 9999999,99.");
+		BigDecimal dinheiro;
+		try {
+			dinheiro = preco.setScale(2, RoundingMode.UNNECESSARY);
+		} catch (ArithmeticException e) {
+			throw Falha.invalido("Preço deve ter no máximo duas casas decimais.");
+		}
+		Produto p = new Produto(id, categoriaId, texto(nome, "Nome", 160), opcional(descricao, 2000), imagem(imagem),
+				dinheiro, texto(porcao, "Porção", 160), disponivel);
+		return repositorio.transacao(s -> {
+			if (id > 0)
+				s.produto(id, true);
+			if (!s.categoria(categoriaId).ativa())
+				throw Falha.invalido("Categoria deve estar ativa.");
+			return s.salvarProduto(p);
+		});
+	}
+
+	public void excluirProduto(long id) {
+		repositorio.transacao(s -> {
+			s.produto(id, true);
+			s.excluirProduto(id);
+			return null;
+		});
+	}
+
+	public Cardapio cardapio() {
+		return repositorio.transacao(s -> {
+			List<Categoria> cats = s.categorias().stream().filter(Categoria::ativa).toList();
+			return new Cardapio(cats, s.produtos().stream().filter(p -> cats.stream().anyMatch(c -> c.id() == p.categoriaId())).toList());
+		});
+	}
+
+	public record Cardapio(List<Categoria> categorias, List<Produto> produtos) {
+	}
+
+    
+    
+    
     private static String texto(String s, String nome, int limite) {
     	
         if (s == null || s.isBlank() || s.length() > limite) throw Falha.invalido(nome + " obrigatório, limite de " + limite + " caracteres.");
@@ -88,5 +133,16 @@ public final class Restaurante {
         
         return s.trim();
     }
+    
+    private static String imagem(String s) {
+        String valor = opcional(s, 1000);
+        if (valor.isEmpty() || valor.matches("assets/[a-zA-Z0-9_-]+\\.(png|jpg|jpeg|webp|svg)")) return valor;
+        try {
+            URI uri = URI.create(valor);
+            if ("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost() != null && uri.getUserInfo() == null) return valor;
+        } catch (IllegalArgumentException ignored) { }
+   
+        throw Falha.invalido("Imagem deve ser recurso em assets/ ou URL HTTPS sem credenciais.");
+}
 
 }
