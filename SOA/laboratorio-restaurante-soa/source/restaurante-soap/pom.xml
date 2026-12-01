@@ -11,6 +11,7 @@
 
     <module>dominio</module>
     <module>aplicacao</module>
+    <module>infraestrutura</module>
     </modules>
 
     <build>
