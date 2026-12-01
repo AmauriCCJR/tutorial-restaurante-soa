@@ -13,6 +13,7 @@
     <module>aplicacao</module>
     <module>infraestrutura</module>
     <module>contrato</module>
+    <module>servidor</module>
     </modules>
 
     <build>
