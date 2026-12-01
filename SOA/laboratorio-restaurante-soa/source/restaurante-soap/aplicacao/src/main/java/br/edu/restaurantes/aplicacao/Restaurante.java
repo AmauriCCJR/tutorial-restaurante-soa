@@ -79,6 +79,21 @@ public final class Restaurante {
 
 	}
 
+	public List<Produto> listarProdutos() {
+		return repositorio.transacao(Repositorio.Sessao::produtos);
+	}
+
+	public Produto consultarProduto(long id) {
+		return repositorio.transacao(s -> s.produto(id, false));
+	}
+
+	public List<Produto> listarProdutosPorCategoria(long categoriaId) {
+		return repositorio.transacao(s -> {
+			s.categoria(categoriaId);
+			return s.produtos().stream().filter(p -> p.categoriaId() == categoriaId).toList();
+		});
+	}
+
 	public Produto salvarProduto(long id, long categoriaId, String nome, String descricao, String imagem,
 			BigDecimal preco, String porcao, boolean disponivel) {
 		if (id < 0)
