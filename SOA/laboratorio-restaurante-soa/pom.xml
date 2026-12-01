@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>br.edu.soa</groupId>
+    <groupId>br.edu</groupId>
     <artifactId>laboratorio-restaurante</artifactId>
     <version>2.0.0</version>
 
