@@ -196,7 +196,7 @@ public final class Restaurante {
 				throw Falha.invalido("Pedido vazio não pode ser fechado; use cancelar.");
 			s.mesa(p.mesaId(), true);
 			s.encerrarPedido(id, estado);
-			s.ocuparMesa(p.mesaId(), situacaoMesa.LIVRE);
+			s.ocupaMesa(p.mesaId(), situacaoMesa.LIVRE);
 			return null;
 		});
 	}
